@@ -1,4 +1,4 @@
-const C='farfari-v34',F='farfari-fonts-v1';
+const C='farfari-v37',F='farfari-fonts-v1';
 const GF='https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap';
 
 // کش کردن فونت: هم فایل محلی (اگر کنار index.html باشد) و هم فونت گوگل
@@ -18,7 +18,7 @@ async function cacheFonts(){
 self.addEventListener('install',e=>{
   e.waitUntil((async()=>{
     const c=await caches.open(C);
-    await Promise.all(['./','index.html','manifest.webmanifest','icon.png','icon-180.png','icon-192.png','icon-maskable.png'].map(u=>c.add(u)));
+    await Promise.all(['./','index.html','manifest.webmanifest','icon.png','icon-180.png','icon-192.png','icon-maskable.png','season-spring.jpg','season-summer.jpg','season-autumn.jpg','season-winter.jpg','castle.jpg'].map(u=>c.add(u)));
     await c.add('Vazirmatn.woff2').catch(()=>{});   // اگر فایل فونت کنار برنامه باشد
   })());
   self.skipWaiting();
